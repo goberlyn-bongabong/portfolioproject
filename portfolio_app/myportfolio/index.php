@@ -31,7 +31,7 @@ $skills = $portfolioObj->skills_data ?? [];
 <body>
     
     <!-- SCREEN 1: LANDING SPLASH CARD -->
-    <div id="landing-screen" class="splash-container">
+    <div id="landing-screen" class="splash-container" style="display: none;">
         <div class="splash-card">
             <h1>MY PORTFOLIO WEBSITE</h1>
             <button onclick="openPortfolio()" class="btn-open">OPEN</button>
@@ -39,7 +39,7 @@ $skills = $portfolioObj->skills_data ?? [];
     </div>
 
     <!-- SCREEN 2: MAIN PORTFOLIO DASHBOARD -->
-    <div id="main-dashboard" class="dashboard-container" style="display: none;">
+    <div id="main-dashboard" class="dashboard-container">
         
         <!-- Navigation Header -->
         <header class="dash-header">
@@ -48,8 +48,10 @@ $skills = $portfolioObj->skills_data ?? [];
                 <a href="#" onclick="showSection('home')">HOME</a>
                 <a href="#" onclick="showSection('about')">ABOUT ME</a>
                 <a href="#" onclick="showSection('skills-section')">SKILLS</a>
+                <a href="#" onclick="showSection('projects')">PROJECTS</a>
                 <a href="#" onclick="showSection('contact')">CONTACT</a>
-                <a href="#" onclick="showSection('cms')">CMS / MANAGE</a>
+                <a href="#" onclick="showSection('education')">EDUCATION</a>
+            
             </nav>
         </header>
 
@@ -60,8 +62,8 @@ $skills = $portfolioObj->skills_data ?? [];
         
              <!-- 2. Left side (Image/Avatar Box) -->
              <div class="image-box">
-                 <div class="cms-avatar-circle">
-                      <span class="cms-avatar-initials">GB</span>
+               <div class="cms-avatar-circle">
+                  <img src="mypic.jpeg" alt="Goberlyn Bongabong" class="cms-avatar-img">
                  </div>
               <h3 class="cms-avatar-name">Goberlyn Bongabong</h3>
               <p class="cms-avatar-details">BSCS - 3A | WMSU</p>
@@ -128,6 +130,58 @@ $skills = $portfolioObj->skills_data ?? [];
                       </div>
                   </section>
 
+                  <!-- EDUCATION -->
+                      <section id="education-section" class="content-section" style="display:none;">
+                             <h2>Education</h2>
+                             <p>My academic background.</p>
+
+                        <div class="about-container">
+                            <div class="about-card">
+                              <div class="about-label">2026 - 2027(current)</div>
+                             <div class="about-value">BS Computer Science, Western Mindanao State University Main Campus</div>
+                         </div>
+
+                             <div class="about-card">
+                              <div class="about-label">2023 - 2024</div>
+                             <div class="about-value">BS Computer Science, ESU-Siay Western Mindanao State University</div>
+                         </div>
+
+                         <div class="about-card">
+                             <div class="about-label">2021 - 2023</div>
+                             <div class="about-value"> Balucanan Senior High School</div>
+                          </div>
+
+                          <div class="about-card">
+                             <div class="about-label">2017 - 2021</div>
+                             <div class="about-value">Bulawan National High School</div>
+                          </div>
+
+                         <div class="about-card">
+                              <div class="about-label">2011 - 2017</div>
+                              <div class="about-value">Guiwan Elementary School</div>
+                             </div>
+                        </section>
+
+                        <section id="projects-section" class="content-section" style="display:none;">
+                             <h2>Projects</h2>
+                             <p>Things I've built.</p>
+
+                          <div class="project-card">
+                            <div class="project-thumb"></div>
+                                <div class="project-body">
+                                <h3>Sherlock: Lost and Found Website</h3>
+                                <p>A WMSU campus lost and found website where students report lost or found items and browse them. Group project.</p>
+                          <div class="project-tags">
+                             <span>PHP</span>
+                             <span>MySQL</span>
+                             <span>HTML/CSS</span>
+                         </div>
+                         <a href="https://github.com/jennekemagsayo-creator/sherlock" target="_blank" class="project-link">View code</a>
+                      </div>
+                    </div>
+                     </section>
+
+                  <!-- CONTACT -->
                  <section id="contact-section" class="content-section" style="display:none;">
                        <h2>Contact Me</h2>
                         
@@ -144,90 +198,6 @@ $skills = $portfolioObj->skills_data ?? [];
                      </div>
                  </section>
 
-                    <section id="cms-section" class="content-section" style="display:none;">
-                          <h2>Update Portfolio Records</h2>
-                          <p>Modify your profile, contact, and skills data directly from this interface.</p>
-
-                          <form action="../api/portfolio_api.php" method="POST" class="cms-form">
-        
-                          <!-- PROFILE SECTION -->
-                         <h3>Profile Information</h3>
-        
-                         <div class="about-card">
-                             <div class="about-label">Full-name</div>
-                             <div class="about-value cms-input-wrapper">
-                             <input type="text" name="full_name" class="cms-input" value="<?php echo htmlspecialchars($profile['full_name']); ?>" required>
-                            </div>
-                     </div>
-
-                         <div class="about-card">
-                             <div class="about-label">Age</div>
-                             <div class="about-value cms-input-wrapper">
-                             <input type="number" name="age" class="cms-input" value="<?php echo htmlspecialchars($profile['age']); ?>" required>
-                         </div>
-                      </div>
-
-                         <div class="about-card">
-                             <div class="about-label">Occupation</div>
-                             <div class="about-value cms-input-wrapper">
-                             <input type="text" name="occupation" class="cms-input" value="<?php echo htmlspecialchars($profile['occupation'] ?? 'Student'); ?>" required>
-                         </div>
-                     </div>
-
-                         <div class="about-card">
-                             <div class="about-label">Course & Year</div>
-                             <div class="about-value cms-input-wrapper">
-                             <input type="text" name="course_year" class="cms-input" value="<?php echo htmlspecialchars($profile['course_year']); ?>" required>
-                          </div>
-                     </div>
-
-                         <!-- CONTACT SECTION -->
-                         <h3>Contact Information</h3>
-
-                         <div class="about-card">
-                             <div class="about-label">Email</div>
-                             <div class="about-value cms-input-wrapper">
-                             <input type="email" name="email" class="cms-input" value="<?php echo htmlspecialchars($contact['email'] ?? ''); ?>" required>
-                         </div>
-                      </div>
-
-                         <div class="about-card">
-                             <div class="about-label">Phone #</div>
-                             <div class="about-value cms-input-wrapper">
-                             <input type="text" name="phone_number" class="cms-input" value="<?php echo htmlspecialchars($contact['phone_number'] ?? ''); ?>" required>
-                         </div>
-                      </div>
-
-                     <!-- SKILLS SECTION -->
-                     <h3>Skills Configuration</h3>
-
-                     <div class="about-card">
-                         <div class="about-label">Programming</div>
-                         <div class="about-value cms-input-wrapper">
-                         <input type="text" name="programming" class="cms-input" value="<?php echo htmlspecialchars($skills[0]['details'] ?? ''); ?>" required>
-                     </div>
-                 </div>
-
-                     <div class="about-card">
-                         <div class="about-label">Databases</div>
-                         <div class="about-value cms-input-wrapper">
-                         <input type="text" name="databases" class="cms-input" value="<?php echo htmlspecialchars($skills[1]['details'] ?? ''); ?>" required>
-                     </div>
-                  </div>
-
-                      <div class="about-card">
-                         <div class="about-label">Web & Design</div>
-                         <div class="about-value cms-input-wrapper">
-                         <input type="text" name="web_design" class="cms-input" value="<?php echo htmlspecialchars($skills[2]['details'] ?? ''); ?>" required>
-                      </div>
-                 </div>
-
-                 <!-- Save Changes Button -->
-                 <div class="cms-submit-container">
-                      <button type="submit" class="btn-save-changes">SAVE CHANGES</button>
-                  </div>
-                 </form>
-              </section>
 
                 </div>
             </div>

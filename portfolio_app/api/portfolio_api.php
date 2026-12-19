@@ -50,7 +50,7 @@ elseif ($method === 'POST') {
     ];
 // Call the update method inside your Profile class
     if ($profileObj->updatePortfolio($data)) {
-        header("Location: ../index.php?status=success");
+        header("Location: ../myportfolio/index.php?status=success");
         exit();
     } else {
         // CHANGE THIS PART TO SEE THE REAL ERROR INSTEAD OF REDIRECTING

@@ -126,7 +126,7 @@ class Profile {
             $this->conn->commit();
             return true;
 
-        } catch (Exception $e) {
+                   } catch (Exception $e) {
             $this->conn->rollBack();
             return false;
         }
