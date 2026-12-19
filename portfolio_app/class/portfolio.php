@@ -11,7 +11,7 @@ class Profile {
         // Default fallback array for About Me
         $this->profile_data = [
             'full_name' => 'Goberlyn B. Bongabong',
-            'age' => '21',
+            'age' => '22',
             'course_year' => 'BSCS - 3A',
             'occupation' => 'Student'
         ];
