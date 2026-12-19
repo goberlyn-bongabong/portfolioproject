@@ -18,7 +18,7 @@ class Profile {
 
         // Default fallback array for Contact
         $this->contact_data = [
-            'email' => 'goberlynbongs@example.com',
+            'email' => 'goberlynbongs2004@gmail.com',
             'phone_number' => '09368529321'
         ];
 
