@@ -134,7 +134,7 @@ $skills = $portfolioObj->skills_data ?? [];
                        <!-- Email Card -->
                      <div class="contact-card">
                          <div class="contact-label">Email</div>
-                         <div class="contact-value"><?php echo htmlspecialchars($contact['email'] ?? 'goberlynbongs@example.com'); ?></div>
+                         <div class="contact-value"><?php echo htmlspecialchars($contact['email'] ?? 'goberlynbongs2004@gmail.com'); ?></div>
                      </div>
 
                      <!-- Phone Number Card -->
